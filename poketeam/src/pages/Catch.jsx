@@ -1,7 +1,10 @@
-export default function Catch() {
+import Encounter from '../components/Encounter.jsx'
+
+export default function Catch(props) {
     return (
         <>
             <h1>Catch</h1>
+            <Encounter array={props.array} />
         </>
     )
 }
