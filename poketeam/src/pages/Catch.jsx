@@ -4,7 +4,7 @@ export default function Catch(props) {
     return (
         <>
             <h1>Catch</h1>
-            <Encounter array={props.array} />
+            <Encounter array={props.array} caught={props.caught} onCatch={props.onCatch} />
         </>
     )
 }
