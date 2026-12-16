@@ -1,12 +1,36 @@
 import { useState } from 'react'
+import { useRef } from 'react';
 
 export default function TeamInfo(props) {
     const [currentPokemon, setPokemon] = useState(null);
+    const pokemonCry = useRef(null)
+
+    const pokemonSound = (pokemon) => {
+        const pokemonCryUrl = pokemon.cries?.latest;
+
+        if (pokemonCry.current) {
+            pokemonCry.current.pause()
+        }
+        pokemonCry.current = new Audio(pokemonCryUrl)
+        pokemonCry.current.play()
+    }
 
     const pokemonInfo = (pokemon) => (
         <>
-            <h2>{pokemon.name}</h2>
-            <p>{pokemon.weight}</p>
+            <button class="ball-button" id="pokemon-image" onClick={() => pokemonSound(pokemon)}>
+                <img src={pokemon.sprites?.other?.['official-artwork']?.front_default}></img>
+            </button>
+            <h2>#{pokemon.id}: {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h2>
+            <h3>Abilities: </h3>
+            <ul>
+                {pokemon.abilities.map((ability, index) => (
+                    <li key={index}>
+                        {ability.ability.name.charAt(0).toUpperCase() + ability.ability.name.slice(1)}
+                    </li>
+                ))
+                }
+            </ul>
+            {/* add stats if have time */}
         </>
     )
 
@@ -14,11 +38,13 @@ export default function TeamInfo(props) {
         <>
             {props.array.map((pokemon) => (
                 <button key={pokemon.id} onClick={() => setPokemon(pokemon)}>
-                    {pokemon.name}
+                    {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}
                 </button>
             ))}
 
-            {currentPokemon && pokemonInfo(currentPokemon)}
+            <div id="team-div">
+                {currentPokemon && pokemonInfo(currentPokemon)}
+            </div>
         </>
     )
 }

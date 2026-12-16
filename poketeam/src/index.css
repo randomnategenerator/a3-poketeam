@@ -54,18 +54,18 @@
   height: 400px;
 }
 
-#ball-button {
+.ball-button {
   border: 0px;
   background: transparent;
   border-radius: 500px;
 }
 
 /* https://getcssscan.com/css-box-shadow-examples example 10 */
-#ball-button:hover {
+.ball-button:hover {
   box-shadow: rgb(238,21,21) 0px 54px 55px;
 }
 
-#ball-button:active {
+.ball-button:active {
   box-shadow: rgb(255,219,88) 0px 54px 55px;
 }
 
@@ -85,6 +85,17 @@
 
 #encounter:active {
   color: yellow
+}
+
+#team-div {
+  text-align: left;
+  padding: 25px;
+  margin: 25px;
+}
+
+#pokemon-image {
+  float: left;
+  padding: 25px;
 }
 
 body {

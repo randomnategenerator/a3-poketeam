@@ -26,7 +26,7 @@ export default function Encounter(props) {
         </button>
         <h2>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h2>
         <img src={pokemon.sprites.other.home.front_default}></img>
-        <button id="ball-button" onClick={catchEmAll}>
+        <button class="ball-button" onClick={catchEmAll}>
             <img id="poke-ball" src={pokeBall}></img>
         </button>
         </>

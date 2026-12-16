@@ -32,7 +32,7 @@ function App() {
       <Routes>
         <Route path='/' element={<Catch array={pokemons} caught={caughtPokemons} onCatch={addNewPokemons}/>} />
         <Route path='/team' element={<Team array={caughtPokemons} />} />
-        <Route path='/info' element={<Info array={pokemons} />} />
+        <Route path='/info' element={<Info array={caughtPokemons} />} />
       </Routes>
     </main>
     </>

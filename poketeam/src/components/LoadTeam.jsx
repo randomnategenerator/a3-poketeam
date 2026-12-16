@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 // https://gist.github.com/apaleslimghost/0d25ec801ca4fc43317bcff298af43c3#file-pokemon-type-colours-js
 const colours = {
@@ -24,16 +24,14 @@ const colours = {
 
 export default function LoadTeam(props) {
     const [isLeader, setLeader] = useState(null);
-    const teamDiv = document.querySelector('#team');
+    const listContainerRef = useRef(null)
 
     useEffect(() => {
         localStorage.setItem('pokemonLeader', JSON.stringify(isLeader));
         const leader = props.array.find((p) => p.id === isLeader);
         const type = leader?.types?.[0]?.type?.name;
-        teamDiv.style.backgroundColor = type ? colours[type] : '';
-
-        return () => {
-            teamDiv.style.backgroundColor = '';
+        if (listContainerRef.current) {
+            listContainerRef.current.style.backgroundColor = type ? colours[type] : '';
         }
     }, [isLeader]);
 
@@ -43,7 +41,7 @@ export default function LoadTeam(props) {
 
     return (
         <>
-            <div id='team'>
+            <div ref={listContainerRef}>
                 <ol>
                     {props.array.map((pokemon) => (
                         <li key={pokemon.id}>
