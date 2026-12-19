@@ -1,0 +1,17 @@
+# Nate Dayton - MULT213 Web Dev - A3 Reflection 
+
+## What Went Well
+Overall, I enjoyed creating components and implementing an API in React. Drawing on my past experience with creating React components in our last assignment, I found the setup of the project and creating components fairly seamless. The hooks presented quite the learning curve, but once I got these parts of the project working, it worked almost exactly how I wanted it to! PokeAPI was far easier to integrate than the Spotify API from our first assignment, making API implementation a far smaller challenge for this website. The final project is very close to what I initially envisioned, and I am proud of how I managed my expectations to create a professional, streamlined, and functioning React application!
+## Challenges and How I Solved Them
+My biggest challenge was implementing React hooks. In theory, I understand what hooks like useState and useEffect are doing, but actually understanding and implementing them in a way that works for my project proved confusing. For example, I had a lot of trouble creating the catching feature, which implements useState to keep track of Pokemon with the Encounter function. 
+I used AI to help me with many parts of this assignment, with the hooks being the largest area I needed help. Although I tried to never copy and paste any code, it did open my eyes to many solutions I wouldn't have came up with on my own. With the catching feature, it helped me to refactor and better organize my code to implement useState to the fullest. AI's help empowered me to better understand what these hooks were actually doing, so I could implement them later on without as much issue. 
+### What I Learned
+This project taught me so much about React, especially involving hooks. In addition to useState and useEffect, I discovered the useRef hook, which offered an easy way to implement audio and visual cues into React projects. Using React Router helped factor my code and page seamlessly, with few hiccups along the way. I also learnt how to implement APIs into React projects, which could be a useful tool for my next projects. Overall, this assignment got me to hone my existing React skills and also helped me learn new techniques to use in the future!
+### What I Would Improve
+The main thing I would improve about my React application is the styling. I kept the styling basic to focus on the functionality of the site, which gave me more time for additional features. I am glad I did this for time's sake, but it does leave the current website looking a bit bland. If I had more time, I would add expressive styling to the page, and expand my current implementation of the CSS Animation module. 
+### Self-Assessment
+**Grade: 90/100**
+#### Why I Chose This Grade:
+I give myself this score because this application meets almost all of the criteria for the project, with some lacking elements in styling and code clarity. As mentioned earlier, the styling of the overall project leaves something to be desired, and I could've worked more on properly factoring my code to be easier to understand. On the other side, PokeTeam properly implements several React hooks, has three distinct pages with many features, and implements both an API and a node module. I believe that these features and my implementation of them are strong and showcase React hooks in a unique way . Although it is not a perfect application, I am still proud of what I have accomplished in this project!
+
+
