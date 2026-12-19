@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
+import anim from 'css-animation'
 import pokeBall from '../assets/transparent_poke_ball_by_ace_zeroartic_df7u62z-fullview.png'
 import catchSfx from '../assets/pokemon-catch.mp3'
 
@@ -33,9 +34,25 @@ export default function Encounter(props) {
 
     }
 
+    const encounterCheck = useRef(null)
+
+    useEffect(() => {
+        if (encounterCheck.current) {
+            anim(encounterCheck.current, 'encounter', () => console.log('Animation complete'))
+        }
+    })
+
+    const pokeBallCheck = useRef(null)
+
+    useEffect(() => {
+        if (pokeBallCheck.current) {
+            anim(pokeBallCheck.current, 'encounter', () => console.log('Animation complete'))
+        }
+    })
+
     return (
         <>
-            <button id="encounter" type='button' onClick={randomEncounter}>
+            <button id="encounter" type='button' ref={encounterCheck} onClick={randomEncounter}>
                 Encounter!
             </button>
 
@@ -43,7 +60,7 @@ export default function Encounter(props) {
                 <>
                     <h2>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h2>
                     <img src={pokemon.sprites?.other?.home?.front_default}></img>
-                    <button class="ball-button" onClick={catchEmAll}>
+                    <button class="ball-button" ref={pokeBallCheck} onClick={catchEmAll}>
                         <img id="poke-ball" src={pokeBall}></img>
                     </button>
                 </>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
+import anim from 'css-animation';
 
 export default function TeamInfo(props) {
     const [currentPokemon, setPokemon] = useState(null);
@@ -17,7 +18,11 @@ export default function TeamInfo(props) {
 
     const pokemonInfo = (pokemon) => (
         <>
-            <button class="ball-button" id="pokemon-image" onClick={() => pokemonSound(pokemon)}>
+            <button className="ball-button" id="pokemon-image" ref={(el) => {
+                if (el) {
+                    anim(el, 'encounter', () => console.log('Animation complete'))
+                }
+            }} onClick={() => pokemonSound(pokemon)}>
                 <img src={pokemon.sprites?.other?.['official-artwork']?.front_default}></img>
             </button>
             <h2>#{pokemon.id}: {pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</h2>
@@ -30,7 +35,6 @@ export default function TeamInfo(props) {
                 ))
                 }
             </ul>
-            {/* add stats if have time */}
         </>
     )
 
